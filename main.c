@@ -6,7 +6,7 @@
 #define MAX_PLAYERS 1000
 #define TOP_PLAYERS 30
 
-// Function prototypes
+
 int askQuestion(const char *question, const char *correctAnswer, int points);
 int set1();
 int set2();
@@ -16,27 +16,27 @@ int set5();
 int set6();
 void displayLeaderboard(char playerNames[][50], int playerScores[], int totalPlayers, int currentPlayerIndex);
 void sortLeaderboard(char playerNames[][50], int playerScores[], int totalPlayers);
-void clearInputBuffer();  // Clear input buffer for name input
+void clearInputBuffer(); 
 
 int main()
 {
-    int totalPlayers = 0;  // Initialize totalPlayers to 0
+    int totalPlayers = 0;
     int totalScore = 0;
     int choose;
     int currentPlayerIndex;
 
-    // Global leaderboard arrays
+   
     char playerNames[MAX_PLAYERS][50];
     int playerScores[MAX_PLAYERS];
 
-    while (1) {  // This loop keeps the process running
+    while (1) { 
         printf("                                                ****RIDDLER'S RETREAT****\n");
         printf("Enter your name: ");
         fgets(playerNames[totalPlayers], 50, stdin);
         playerNames[totalPlayers][strcspn(playerNames[totalPlayers], "\n")] = '\0';  // Remove newline character
 
         printf("Welcome, %s!\n", playerNames[totalPlayers]);
-        totalScore = 0;  // Reset score for the new player
+        totalScore = 0; 
 
         // Play the game - player chooses a set
         while (1) {
@@ -84,7 +84,7 @@ int main()
             char choice;
             printf("Do you want to play again? (y/n): ");
             scanf(" %c", &choice);
-            printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+            printf("\n\n\n\n\n\n\n\n\n\n\n\n");
             clearInputBuffer();
 
             if (choice == 'n' || choice == 'N') {
